@@ -1,0 +1,15 @@
+configs/provider.json
+configs/vision_provider.json
+configs/agent_pipeline.json
+configs/openrouter_provider.json
+configs/gemini_provider.json
+configs/qwen_provider.json
+.env
+data/frames/
+data/models/
+data/outputs/
+data/reviews/
+data/sidecars/
+scratch/
+__pycache__/
+*.pyc

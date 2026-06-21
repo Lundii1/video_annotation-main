@@ -37,6 +37,7 @@ const router = createRouter({
 
 router.beforeEach((to, from) => {
   useAnnotationStore().currentSortedActionList = []
+  useAnnotationStore().currentHighlightedAction = null
   useAnnotationStore().currentThumbnailAction = null
   useConfigurationStore().currentThumbnailActionLabelId = null
   if (to.path === from.path || Object.keys(to.query).length || !Object.keys(from.query).length) return true

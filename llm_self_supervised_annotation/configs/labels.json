@@ -1,0 +1,49 @@
+{
+  "actions": {
+    "1": "Jab",
+    "2": "Cross",
+    "3": "Lead Hook",
+    "4": "Rear Hook",
+    "5": "Lead Uppercut",
+    "6": "Rear Uppercut",
+    "7": "Rear Overhand",
+    "8": "Neutral",
+    "9": "Slip",
+    "10": "Bob and Weave",
+    "11": "Pull",
+    "12": "Duck",
+    "13": "Parry",
+    "14": "Block",
+    "15": "Clinch",
+    "16": "Pivot",
+    "17": "Angle off",
+    "18": "Punch Feint",
+    "19": "Shoulder Feint",
+    "20": "Feet / step feint",
+    "99": "Uncertain Punch"
+  },
+  "outcomes": {
+    "0": "Move",
+    "1": "Punch landed on torso",
+    "2": "Punch blocked",
+    "3": "Punch avoided",
+    "4": "Air punch",
+    "5": "Punch landed on head"
+  },
+  "postures": {
+    "0": "High guard",
+    "1": "Low hands",
+    "2": "Southpaw stance",
+    "3": "Orthodox stance",
+    "4": "Squared",
+    "5": "Balance"
+  },
+  "persons": {
+    "0": "person0",
+    "1": "person1"
+  },
+  "person_id_map": {
+    "1": 0,
+    "2": 1
+  }
+}

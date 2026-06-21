@@ -1,0 +1,26 @@
+{
+  "default": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "model": "deepseek-v4-flash",
+    "max_tokens": 4096,
+    "temperature": 0.1
+  },
+  "escalation": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "model": "deepseek-v4-pro",
+    "max_tokens": 4096,
+    "temperature": 0.05
+  },
+  "longcat": {
+    "provider": "longcat",
+    "base_url": "https://api.longcat.example.com/v1",
+    "api_key_env": "LONGCAT_API_KEY",
+    "model": "LongCat-2.0-Preview",
+    "max_tokens": 4096,
+    "temperature": 0.1
+  }
+}

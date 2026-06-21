@@ -27,8 +27,8 @@
     <template v-slot:body="props">
       <q-tr :class="{
           'bg-warning': props.row.end - props.row.start <= 0,
-          'bg-green-2': props.row === annotationStore.currentThumbnailAction && !q.dark.isActive,
-          'bg-green-8': props.row === annotationStore.currentThumbnailAction && q.dark.isActive
+          'bg-amber-3': isHighlightedActionRow(props.row) && !q.dark.isActive,
+          'bg-orange-9': isHighlightedActionRow(props.row) && q.dark.isActive
         }">
         <q-tooltip anchor="top middle" v-if="props.row.end - props.row.start <= 0">Duration should be greater than 0.
         </q-tooltip>
@@ -128,7 +128,7 @@
 
 <script setup>
 import { useQuasar } from 'quasar'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 import ActionThumbnailPreview from '~/components/ActionThumbnailPreview.vue'
 import { ActionAnnotation } from '~/libs/annotationlib.js'
@@ -136,7 +136,6 @@ import utils from '~/libs/utils.js'
 import { useAnnotationStore } from '~/store/annotation.js'
 import { useConfigurationStore } from '~/store/configuration.js'
 import { useMainStore } from '~/store/index.js'
-import { nextTick } from 'vue';
 
 const annotationStore = useAnnotationStore()
 const configurationStore = useConfigurationStore()
@@ -155,7 +154,7 @@ const reversedActionList = computed(() => {
       ? annotationStore.skillAnnotationList
       : annotationStore.skillAnnotationList.filter((action) => action.object === selectedActionObjectId.value)
 
-  return [...visibleActionList].reverse()
+  return pinHighlightedAction([...visibleActionList].reverse())
 })
 
 const columnList = [
@@ -261,6 +260,26 @@ const syncActionColor = (row) => {
   row.color = configurationStore.actionLabelData.find((label) => label.id === row.action)?.color ?? row.color
 }
 
+const isHighlightedActionRow = (row) => {
+  return row === annotationStore.currentHighlightedAction || row === annotationStore.currentThumbnailAction
+}
+
+const pinHighlightedAction = (rows) => {
+  const highlightedAction = annotationStore.currentHighlightedAction
+  if (!highlightedAction) {
+    return rows
+  }
+  const highlightedIndex = rows.indexOf(highlightedAction)
+  if (highlightedIndex <= 0) {
+    return rows
+  }
+  return [
+    highlightedAction,
+    ...rows.slice(0, highlightedIndex),
+    ...rows.slice(highlightedIndex + 1)
+  ]
+}
+
 const handlePostureInput = (row) => {
   syncActionColor(row)
 }
@@ -321,6 +340,7 @@ const handleAddAdvance = () => {
 const handleClearAll = () => {
   if (annotationStore.skillAnnotationList.length !== 0) {
     utils.confirm('Are you sure to delete ALL actions?').onOk(() => {
+      annotationStore.currentHighlightedAction = null
       annotationStore.currentThumbnailAction = null
       annotationStore.skillAnnotationList = []
     })
@@ -346,8 +366,9 @@ const actionSort = (rows, sortBy, descending) => {
     const sortVal = a[sortBy] < b[sortBy] ? -1 : 1
     return descending ? sortVal : -sortVal
   })
-  annotationStore.currentSortedActionList = sortedRows
-  return sortedRows
+  const pinnedRows = pinHighlightedAction(sortedRows)
+  annotationStore.currentSortedActionList = pinnedRows
+  return pinnedRows
 }
 
 // body
@@ -386,6 +407,9 @@ const handleSet = (row) => {
 }
 const handleDelete = (row) => {
   utils.confirm('Are you sure to delete this segment?').onOk(() => {
+    if (annotationStore.currentHighlightedAction === row) {
+      annotationStore.currentHighlightedAction = null
+    }
     annotationStore.currentThumbnailAction = null
     for (let i in annotationStore.skillAnnotationList) {
       if (annotationStore.skillAnnotationList[i] === row) {

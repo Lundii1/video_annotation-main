@@ -1,0 +1,112 @@
+{
+  "providers": {
+    "openrouter": {
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "timeout_sec": 180,
+      "max_retries": 2,
+      "verify_ssl": true,
+      "ca_bundle_env": "SSL_CERT_FILE",
+      "extra_headers": {
+        "HTTP-Referer": "http://localhost",
+        "X-Title": "boxing-video-annotation"
+      }
+    },
+    "gemini": {
+      "provider": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_key_env": "GEMINI_API_KEY",
+      "timeout_sec": 180,
+      "max_retries": 2,
+      "verify_ssl": true,
+      "ca_bundle_env": "SSL_CERT_FILE"
+    }
+  },
+  "agents": {
+    "master": {
+      "provider": "openrouter",
+      "model": "openai/gpt-5.5",
+      "max_tokens": 4096,
+      "reasoning_effort": "high",
+      "text_verbosity": "low",
+      "role": "Master/orchestrator. Review Gemini observations, YOLO pose evidence, existing bbox data, candidate clips, and optional Qwen opinions, then produce final app-schema annotation decisions."
+    },
+    "long_video": {
+      "provider": "gemini",
+      "model": "gemini-3.1-pro-preview",
+      "max_output_tokens": 4096,
+      "role": "Long-video visual understanding. Describe exchanges, punches, defense, footwork, posture, actors, and important ranges. Does not write final annotations."
+    },
+    "cheap_batch_labeler": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "max_output_tokens": 4096,
+      "role": "Cheap batch visual labeler for short candidate clips. Proposes action/outcome/posture labels with confidence; not the final source of truth."
+    },
+    "open_vlm_verifier": {
+      "provider": "openrouter",
+      "model": "qwen/qwen3-vl-235b-a22b-thinking",
+      "max_tokens": 4096,
+      "role": "Optional verifier/fallback for uncertain, disputed, or pose-conflicting cases only. GPT-5.5 still makes the final decision."
+    }
+  },
+  "pipeline": {
+    "candidate_labelers": [
+      "cheap_batch_labeler"
+    ],
+    "optional_verifiers": [
+      "open_vlm_verifier"
+    ],
+    "optional_verifier_policy": {
+      "enabled": true,
+      "preflight_optional_verifiers": false,
+      "call_on_parse_error": true,
+      "call_on_label_disagreement": true,
+      "call_on_pose_visual_conflict": true,
+      "low_confidence_threshold": 0.72
+    }
+  },
+  "pose": {
+    "enabled": true,
+    "provider": "ultralytics_yolo_pose",
+    "role": "Extract head/face, shoulder, elbow, wrist, hip, knee, and ankle keypoints inside existing P0/P1 bbox crops. This adds body-mechanics evidence and does not detect, track, or replace fighter boxes.",
+    "model_path": "data/models/yolov8n-pose.pt",
+    "allow_auto_download": false,
+    "confidence": 0.25,
+    "keypoint_confidence": 0.15,
+    "bbox_padding": 0.25,
+    "imgsz": 640,
+    "batch_size": 16,
+    "max_det": 2
+  },
+  "tracking": {
+    "current_source": "existing_xml_bbox",
+    "yolo": {
+      "enabled": false,
+      "role": "Disabled fallback only for missing XML tracks. Not part of the default fighter detector/tracker path.",
+      "model_path": "data/models/yolov8n.pt",
+      "allow_auto_download": false,
+      "confidence": 0.35,
+      "frame_stride": 5,
+      "min_track_iou": 0.05,
+      "person_class_id": 0
+    },
+    "xmem": {
+      "enabled": false,
+      "role": "Maintain fighter identity/masks across frames after detection.",
+      "repo_path": "",
+      "checkpoint_path": "",
+      "input_root": "data/xmem_inputs",
+      "output_root": "data/xmem_outputs",
+      "mask_dir_template": "data/xmem_outputs/{video_name}",
+      "object_labels": {
+        "0": 1,
+        "1": 2
+      },
+      "status": "external_xmem_output_importer"
+    }
+  },
+  "prediction_output": "data/sidecars/{video_name}_agent_predictions.json",
+  "final_output": "data/outputs/{video_name}_annotation.json"
+}

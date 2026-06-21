@@ -1,0 +1,52 @@
+[
+  {
+    "video_path": "../xml_and_videos_for_selfsupervising/new_01_April_2023_10_28_18_00_01_08_00_01_49_videos_1.mp4",
+    "xml_path": "../xml_and_videos_for_selfsupervising/new_01_April_2023_10_28_18_00_01_08_00_01_49_videos_1.xml",
+    "video_name": "new_01_april_2023_10_28_18_00_01_08_00_01_49_videos_1",
+    "fps": 60.0,
+    "total_frames": 2460,
+    "duration_sec": 41.0,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "video_path": "../xml_and_videos_for_selfsupervising/new_05_April_2023_09_17_18_00_00_00_00_01_08_videos_1.mp4",
+    "xml_path": "../xml_and_videos_for_selfsupervising/new_05_April_2023_09_17_18_00_00_00_00_01_08_videos_1.xml",
+    "video_name": "new_05_april_2023_09_17_18_00_00_00_00_01_08_videos_1",
+    "fps": 60.0,
+    "total_frames": 4080,
+    "duration_sec": 68.0,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "video_path": "../xml_and_videos_for_selfsupervising/new_07_April_2023_11_22_36_00_00_03_00_01_42_videos_1.mp4",
+    "xml_path": "../xml_and_videos_for_selfsupervising/new_07_April_2023_11_22_36_00_00_03_00_01_42_videos_1.xml",
+    "video_name": "new_07_april_2023_11_22_36_00_00_03_00_01_42_videos_1",
+    "fps": 60.0,
+    "total_frames": 5940,
+    "duration_sec": 99.0,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "video_path": "../xml_and_videos_for_selfsupervising/old_04_March_2023_09_31_09_00_01_20_00_02_50_videos_1.mp4",
+    "xml_path": "../xml_and_videos_for_selfsupervising/old_04_March_2023_09_31_09_00_01_20_00_02_50_videos_1.xml",
+    "video_name": "old_04_march_2023_09_31_09_00_01_20_00_02_50_videos_1",
+    "fps": 60.0,
+    "total_frames": 5400,
+    "duration_sec": 90.0,
+    "width": 1920,
+    "height": 1080
+  },
+  {
+    "video_path": "../xml_and_videos_for_selfsupervising/old_15_December_2022_11_54_26_00_03_23_00_04_56_videos_1.mp4",
+    "xml_path": "../xml_and_videos_for_selfsupervising/old_15_December_2022_11_54_26_00_03_23_00_04_56_videos_1.xml",
+    "video_name": "old_15_december_2022_11_54_26_00_03_23_00_04_56_videos_1",
+    "fps": 60.0,
+    "total_frames": 5579,
+    "duration_sec": 92.9833,
+    "width": 1920,
+    "height": 1080
+  }
+]

@@ -16,6 +16,7 @@
         item.action.end - item.action.start
       }\nPerson: P${item.action.object + 1}`"
       class="action"
+      :class="{ 'action--selected': item.action === annotationStore.currentHighlightedAction }"
       :style="{
         left: item.leftPercent,
         width: item.widthPercent,
@@ -81,6 +82,7 @@ const toggleSelectedPerson = () => {
 const handleClick = (action) => {
   annotationStore.leftCurrentFrame = action.start
   annotationStore.rightCurrentFrame = action.end
+  annotationStore.currentHighlightedAction = action
   if (configurationStore.actionLabelData.find((label) => label.id === action.action).thumbnail) {
     annotationStore.currentThumbnailAction = annotationStore.currentThumbnailAction === action ? null : action
   } else {
@@ -122,5 +124,12 @@ const handleClick = (action) => {
 .action-indicator .action:hover {
   transform: scaleY(1.5);
   transition: transform 0.2s ease-in-out;
+}
+
+.action-indicator .action--selected {
+  outline: 2px solid #ffb300;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px #ff6d00;
+  transform: scaleY(1.8);
 }
 </style>

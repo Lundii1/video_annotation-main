@@ -40,6 +40,7 @@ export const useAnnotation = () => {
   }
   return {
     loadAnnotation,
+    loadAnnotationFromFile,
     handleLoad: () => {
       if (annotationStore.hasVideo) {
         utils.confirm('Are you sure to load? This would override current data!').onOk(() => {

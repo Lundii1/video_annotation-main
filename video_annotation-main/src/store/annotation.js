@@ -46,6 +46,7 @@ const DEFAULT_ANNOTATION = {
 
   currentSortedActionList: [],
   currentThumbnailAction: null,
+  currentHighlightedAction: null,
   videoPlaybackRate: 1
 }
 
@@ -83,6 +84,41 @@ export const useAnnotationStore = defineStore('annotation', () => {
       } else {
         state.rightCurrentFrame = 0
         state.leftCurrentFrame = 0
+      }
+    }
+  )
+  watch(
+    () => [
+      state.leftCurrentFrame,
+      state.rightCurrentFrame,
+      state.currentHighlightedAction,
+      state.currentHighlightedAction?.start,
+      state.currentHighlightedAction?.end,
+      state.skillAnnotationList.length
+    ],
+    () => {
+      const action = state.currentHighlightedAction
+      if (!action) return
+
+      if (!state.skillAnnotationList.includes(action)) {
+        state.currentHighlightedAction = null
+        if (state.currentThumbnailAction === action) {
+          state.currentThumbnailAction = null
+        }
+        return
+      }
+
+      const tolerance = 3
+      const minFrame = Math.min(action.start, action.end) - tolerance
+      const maxFrame = Math.max(action.start, action.end) + tolerance
+      const leftFrame = state.leftCurrentFrame
+      const rightFrame = state.rightCurrentFrame
+
+      if (leftFrame < minFrame || leftFrame > maxFrame || rightFrame < minFrame || rightFrame > maxFrame) {
+        state.currentHighlightedAction = null
+        if (state.currentThumbnailAction === action) {
+          state.currentThumbnailAction = null
+        }
       }
     }
   )

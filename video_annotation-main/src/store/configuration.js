@@ -9,6 +9,25 @@ const MOVE_LABEL_LS_KEY = 'moveLabelData'
 const ACTION_LABEL_LS_KEY = 'actionLabelData'
 const SKELETON_LABEL_LS_KEY = 'skeletonTypeData'
 
+const UNCERTAIN_PUNCH_ACTION_LABEL = {
+  id: 99,
+  name: 'Uncertain Punch',
+  color: '#FF00FF',
+  objects: [0],
+  outcomes: [0],
+  postures: [0]
+}
+
+const ensureActionLabelData = (labels) => {
+  if (!Array.isArray(labels)) {
+    return labels
+  }
+  if (labels.some((label) => label.id === UNCERTAIN_PUNCH_ACTION_LABEL.id)) {
+    return labels
+  }
+  return [...labels, deepClone(UNCERTAIN_PUNCH_ACTION_LABEL)]
+}
+
 const DEFAULT_CONFIGURATION = {
   objectLabelData: [
     {
@@ -246,6 +265,9 @@ const DEFAULT_CONFIGURATION = {
       objects: [0],
       outcomes: [0],
       postures: [0]
+    },
+    {
+      ...UNCERTAIN_PUNCH_ACTION_LABEL
     }
   ],
   skeletonTypeData: [
@@ -428,7 +450,8 @@ export const useConfigurationStore = defineStore('configuration', () => {
   const skeletonTypeData = JSON.parse(localStorage.getItem(SKELETON_LABEL_LS_KEY))
   if (moveLabelData) state.moveLabelData = moveLabelData
   if (objectLabelData) state.objectLabelData = objectLabelData
-  if (actionLabelData) state.actionLabelData = actionLabelData
+  if (actionLabelData) state.actionLabelData = ensureActionLabelData(actionLabelData)
+  else state.actionLabelData = ensureActionLabelData(state.actionLabelData)
   if (skeletonTypeData) state.skeletonTypeData = skeletonTypeData
 
   watch(
@@ -469,8 +492,9 @@ export const useConfigurationStore = defineStore('configuration', () => {
     state.objectLabelData = objectLabelData
   }
   const importActionLabelData = (actionLabelData) => {
-    validateActionLabelData(actionLabelData)
-    state.actionLabelData = actionLabelData
+    const migratedActionLabelData = ensureActionLabelData(actionLabelData)
+    validateActionLabelData(migratedActionLabelData)
+    state.actionLabelData = migratedActionLabelData
   }
   const importSkeletonTypeData = (skeletonTypeData) => {
     validateSkeletonTypeData(skeletonTypeData)
